@@ -11,3 +11,11 @@ identities.pkl
 test_photos/
 test_photos_p3/
 test_photos_caption/
+indexed_photos/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
