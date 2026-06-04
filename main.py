@@ -216,12 +216,16 @@ def get_db_status():
     }
 
 @app.get("/api/image")
-def stream_image(path: str):
+def stream_image(path: str, download: bool = False):
     """
     Securely streams local photo files to bypass browser sandbox restrictions.
     """
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Photo file not found.")
+    if download:
+        import os
+        filename = os.path.basename(path)
+        return FileResponse(path, filename=filename)
     return FileResponse(path)
 
 if __name__ == "__main__":

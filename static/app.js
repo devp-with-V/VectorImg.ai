@@ -30,6 +30,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectedCollectionName = document.querySelector("#selected-collection-name span");
     const collectionBadge = document.getElementById("collection-badge");
 
+    // Modal selectors
+    const lightboxModal = document.getElementById("lightbox-modal");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeLightbox = document.getElementById("close-lightbox");
+    const downloadBtn = document.getElementById("download-btn");
+
+    const helpModal = document.getElementById("help-modal");
+    const helpBtn = document.getElementById("help-btn");
+    const closeHelp = document.getElementById("close-help");
+
     // Fetch database stats on startup
     fetchStatus();
 
@@ -384,6 +394,61 @@ document.addEventListener("DOMContentLoaded", () => {
             icon.className = "fa-regular fa-moon";
         } else {
             icon.className = "fa-regular fa-sun";
+        }
+    });
+
+    // ==========================================================================
+    // MODAL HANDLERS (Lightbox & Help Documentation)
+    // ==========================================================================
+
+    // 1. Lightbox functionality (Event Delegation)
+    document.addEventListener("click", (e) => {
+        if (e.target && e.target.classList.contains("photo-img")) {
+            const imgSrc = e.target.src;
+            const urlObj = new URL(imgSrc);
+            const path = urlObj.searchParams.get("path");
+            
+            lightboxImg.src = imgSrc;
+            
+            // Set download href to api endpoint with download=true parameter
+            downloadBtn.href = `/api/image?path=${encodeURIComponent(path)}&download=true`;
+            const filename = path.split(/[/\\]/).pop();
+            downloadBtn.setAttribute("download", filename || "downloaded_image.jpg");
+            
+            lightboxModal.classList.remove("hidden");
+        }
+    });
+
+    // Close Lightbox
+    closeLightbox.addEventListener("click", () => {
+        lightboxModal.classList.add("hidden");
+        lightboxImg.src = "";
+    });
+
+    // Close Lightbox by clicking background
+    lightboxModal.addEventListener("click", (e) => {
+        if (e.target === lightboxModal) {
+            lightboxModal.classList.add("hidden");
+            lightboxImg.src = "";
+        }
+    });
+
+    // 2. Help Modal functionality
+    if (helpBtn) {
+        helpBtn.addEventListener("click", () => {
+            helpModal.classList.remove("hidden");
+        });
+    }
+
+    // Close Help Modal
+    closeHelp.addEventListener("click", () => {
+        helpModal.classList.add("hidden");
+    });
+
+    // Close Help Modal by clicking background
+    helpModal.addEventListener("click", (e) => {
+        if (e.target === helpModal) {
+            helpModal.classList.add("hidden");
         }
     });
 });

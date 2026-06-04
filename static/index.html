@@ -67,20 +67,16 @@
 
             <!-- SIDEBAR FOOTER -->
             <div class="sidebar-bottom">
-                <div class="menu-item">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
-                </div>
-                <div class="menu-item">
+                <div id="help-btn" class="menu-item">
                     <i class="fa-regular fa-circle-question"></i>
                     <span>Help & Documentation</span>
                 </div>
                 
                 <div class="user-profile">
-                    <div class="user-avatar">A</div>
+                    <div class="user-avatar">V</div>
                     <div class="user-info">
-                        <h4>Aman Kumar</h4>
-                        <span>aman@example.com</span>
+                        <h4>VeduT</h4>
+                        <span>vedant02ms@gmail.com</span>
                     </div>
                     <i class="fa-solid fa-chevron-down profile-dropdown"></i>
                 </div>
@@ -116,7 +112,7 @@
                     <div class="welcome-icon">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </div>
-                    <h1>Hello, <span class="gradient-text">Aman</span></h1>
+                    <h1>Hello, <span class="gradient-text">VeduT</span></h1>
                     <p>Ask me anything about your images</p>
                 </div>
                 
@@ -137,6 +133,53 @@
             </footer>
 
         </main>
+    </div>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="modal hidden">
+        <span id="close-lightbox" class="modal-close">&times;</span>
+        <div class="modal-content-wrapper">
+            <img id="lightbox-img" src="" alt="Enlarged view">
+            <div class="lightbox-actions">
+                <a id="download-btn" href="" download class="btn btn-primary">
+                    <i class="fa-solid fa-download"></i> Download Image
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HELP & DOCUMENTATION MODAL -->
+    <div id="help-modal" class="modal hidden">
+        <div class="help-modal-content">
+            <div class="help-modal-header">
+                <h2><i class="fa-regular fa-circle-question"></i> Help & Documentation</h2>
+                <span id="close-help" class="modal-close">&times;</span>
+            </div>
+            <div class="help-modal-body">
+                <h3>Welcome to Vector Image Chat!</h3>
+                <p>This is a local-first, offline application that enables you to search through your photo library using natural language descriptions (semantic search).</p>
+                
+                <h4>How it works:</h4>
+                <ol>
+                    <li><strong>Select Folder:</strong> Click the folder button in the sidebar to select a local directory containing your images.</li>
+                    <li><strong>Index Folder:</strong> Click the index button. The application will scan all images and use an AI model (Salesforce BLIP) to generate descriptive captions for each photo completely offline.</li>
+                    <li><strong>Vector Search:</strong> The captions are converted into numerical vector embeddings using OpenCLIP and stored in a local ChromaDB vector database. When you chat, your queries are compared against these vectors.</li>
+                </ol>
+
+                <h4>Tips for Searching:</h4>
+                <ul>
+                    <li>Search for colors, objects, settings, or emotions (e.g., <em>"a dog on the grass"</em>, <em>"sunset at the beach"</em>, <em>"blue backdrop"</em>).</li>
+                    <li>The similarity score indicates how close the AI caption of the image matches your search phrase.</li>
+                </ul>
+
+                <h4>Technical Specifications:</h4>
+                <ul>
+                    <li><strong>Database:</strong> SQLite (metadata and captions) & ChromaDB (CLIP embeddings).</li>
+                    <li><strong>Models:</strong> BLIP Image Captioning (Base) & OpenCLIP (ViT-B-32).</li>
+                    <li><strong>Security:</strong> 100% offline. No data leaves your machine.</li>
+                </ul>
+            </div>
+        </div>
     </div>
 
     <!-- Main JavaScript App -->
