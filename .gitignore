@@ -12,7 +12,7 @@ test_photos/
 test_photos_p3/
 test_photos_caption/
 indexed_photos/
-
+photo_chatbot_design.md
 # IDE and OS files
 .vscode/
 .idea/
