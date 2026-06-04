@@ -223,7 +223,6 @@ def stream_image(path: str, download: bool = False):
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Photo file not found.")
     if download:
-        import os
         filename = os.path.basename(path)
         return FileResponse(path, filename=filename)
     return FileResponse(path)
