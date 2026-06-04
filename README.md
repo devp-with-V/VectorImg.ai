@@ -102,6 +102,3 @@ Unlike traditional folder search tools that rely on manual tagging or filename m
 ```
 
 ---
-
-## 🛡️ License
-This project is open-source and available under the [MIT License](LICENSE).
