@@ -226,4 +226,4 @@ def stream_image(path: str):
 
 if __name__ == "__main__":
     # Start web server at http://localhost:8000
-    uvicorn.run("main.py:app", host="127.0.0.1", port=8000, reload=False)
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=False)
