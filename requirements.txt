@@ -13,4 +13,6 @@ insightface
 opencv-python
 streamlit
 transformers
+fastapi
+uvicorn
 
