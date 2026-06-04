@@ -1,0 +1,16 @@
+torch
+torchvision
+open-clip-torch
+pillow
+pillow-heif
+piexif
+chromadb
+openai
+python-dotenv
+tqdm
+numpy
+insightface
+opencv-python
+streamlit
+transformers
+
